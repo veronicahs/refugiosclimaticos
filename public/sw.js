@@ -4,7 +4,9 @@
    - Teselas del mapa: cache-first oportunista con límite de entradas */
 'use strict';
 
-var VERSION = 'refugios-v1';
+// Subir el número de versión con cada cambio en la app (html/css/js)
+// para que el service worker sustituya la caché de los usuarios.
+var VERSION = 'refugios-v2';
 var CACHE_APP = VERSION + '-app';
 var CACHE_TILES = VERSION + '-tiles';
 var MAX_TILES = 300;
