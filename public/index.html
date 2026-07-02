@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Refugios Climáticos Cataluña</title>
+  <meta name="description" content="Encuentra el refugio climático más cercano en Cataluña durante olas de calor.">
+  <meta name="theme-color" content="#0d47a1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Refugios">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <h1>Refugios Climáticos</h1>
+  <button id="btn-ubicacion" class="btn-ubicacion" type="button">
+    <span aria-hidden="true">📍</span> <span id="txt-ubicacion">Ubicación…</span>
+  </button>
+</header>
+
+<main>
+  <!-- MAPA -->
+  <section id="vista-mapa" class="vista activa" aria-label="Mapa de refugios">
+    <div id="mapa" role="application" aria-label="Mapa con refugios climáticos"></div>
+    <div class="leyenda" aria-hidden="true">
+      <span><i class="punto interior"></i> Interior</span>
+      <span><i class="punto exterior"></i> Exterior</span>
+      <span><i class="punto microrrefugio"></i> Microrrefugio</span>
+    </div>
+    <button id="btn-cercano" class="btn-cercano" type="button">
+      ❄️ Refugio más cercano
+    </button>
+  </section>
+
+  <!-- LISTA -->
+  <section id="vista-lista" class="vista" aria-label="Lista de refugios">
+    <div class="filtros">
+      <div class="filtro-tipos" role="group" aria-label="Filtrar por tipo">
+        <button class="chip activa" data-tipo="" type="button">Todos</button>
+        <button class="chip" data-tipo="interior" type="button">Interior</button>
+        <button class="chip" data-tipo="exterior" type="button">Exterior</button>
+        <button class="chip" data-tipo="microrrefugio" type="button">Micro</button>
+      </div>
+      <div class="filtro-linea">
+        <label class="check-abierto">
+          <input type="checkbox" id="chk-abierto">
+          Abierto ahora <small>(orientativo)</small>
+        </label>
+        <select id="sel-municipio-filtro" aria-label="Filtrar por municipio">
+          <option value="">Todos los municipios</option>
+        </select>
+      </div>
+    </div>
+    <p id="lista-resumen" class="lista-resumen" role="status"></p>
+    <ul id="lista" class="lista"></ul>
+    <button id="btn-mas" class="btn-mas" type="button">Ver más refugios</button>
+  </section>
+
+  <!-- INFO -->
+  <section id="vista-info" class="vista" aria-label="Información">
+    <div class="info-contenido">
+      <h2>¿Qué es un refugio climático?</h2>
+      <p>Es un espacio público —biblioteca, centro cívico, parque con sombra,
+         piscina…— acondicionado para protegerse del calor extremo.
+         Es gratuito y abierto a todo el mundo, con especial atención a
+         personas mayores, niños y personas vulnerables.</p>
+      <div class="aviso">
+        <strong>⚠️ Consulta el horario antes de desplazarte.</strong>
+        Algunos refugios cierran a mediodía o en agosto, y los horarios
+        varían por temporada.
+      </div>
+      <h3>Consejos durante una ola de calor</h3>
+      <ul class="consejos">
+        <li>💧 Bebe agua con frecuencia, aunque no tengas sed.</li>
+        <li>🕶️ Evita salir en las horas centrales (12 h – 17 h).</li>
+        <li>📞 En caso de emergencia, llama al 112.</li>
+      </ul>
+      <p class="fuentes">
+        Datos: Generalitat de Catalunya y Ajuntament de Barcelona
+        (datos abiertos). Actualizado: <span id="txt-actualizado">–</span>.
+      </p>
+    </div>
+  </section>
+
+  <!-- DETALLE (panel superpuesto) -->
+  <section id="vista-detalle" class="detalle" aria-label="Detalle del refugio" hidden>
+    <button id="btn-volver" class="btn-volver" type="button">← Volver</button>
+    <div class="detalle-contenido">
+      <span id="det-tipo" class="etiqueta"></span>
+      <h2 id="det-nombre"></h2>
+      <p id="det-direccion" class="det-linea"></p>
+      <p id="det-distancia" class="det-linea det-distancia"></p>
+      <div id="det-caract" class="det-caract"></div>
+      <div id="det-horario-bloque">
+        <h3>Horario</h3>
+        <p id="det-horario" class="det-horario"></p>
+        <p class="aviso-mini">⚠️ Puede variar por temporada. Confírmalo antes de ir.</p>
+      </div>
+      <a id="btn-llegar" class="btn-llegar" href="#" target="_blank" rel="noopener">
+        🚶 Cómo llegar
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- Navegación inferior -->
+<nav class="navegacion" aria-label="Navegación principal">
+  <button id="nav-mapa" class="nav-btn activa" type="button" aria-pressed="true">
+    <span class="nav-icono" aria-hidden="true">🗺️</span> Mapa
+  </button>
+  <button id="nav-lista" class="nav-btn" type="button" aria-pressed="false">
+    <span class="nav-icono" aria-hidden="true">📋</span> Lista
+  </button>
+  <button id="nav-info" class="nav-btn" type="button" aria-pressed="false">
+    <span class="nav-icono" aria-hidden="true">ℹ️</span> Info
+  </button>
+</nav>
+
+<!-- Selector manual de municipio (fallback de geolocalización) -->
+<dialog id="dialogo-municipio">
+  <h2>¿Dónde estás?</h2>
+  <p>No tenemos tu ubicación. Elige tu municipio para calcular distancias:</p>
+  <select id="sel-municipio" size="1" aria-label="Selecciona tu municipio"></select>
+  <div class="dialogo-botones">
+    <button id="btn-municipio-ok" class="btn-primario" type="button">Aceptar</button>
+    <button id="btn-reintentar-gps" class="btn-secundario" type="button">📍 Usar mi ubicación</button>
+  </div>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/app.js"></script>
+</body>
+</html>
