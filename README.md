@@ -11,6 +11,14 @@ Sin backend: sitio estático con los datos pre-procesados en build time.
 
 ## Actualizar los datos
 
+Se actualizan solos: el workflow de GitHub Actions
+[`actualizar-datos.yml`](.github/workflows/actualizar-datos.yml) se ejecuta
+cada lunes a las 05:30 UTC, regenera los datos y hace push solo si hay
+cambios reales (lo que a su vez redespliega la web en Vercel/Netlify).
+También se puede lanzar a mano desde la pestaña **Actions** del repositorio.
+
+Para actualizarlos manualmente en local:
+
 ```
 python scripts/build_data.py --download
 ```

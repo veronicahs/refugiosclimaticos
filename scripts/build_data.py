@@ -213,7 +213,17 @@ def main():
         key=lambda x: norm(x["nombre"]))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"actualizado": date.today().isoformat(),
+    # Si el contenido no ha cambiado, conservar la fecha anterior para no
+    # generar commits vacíos en la actualización automática semanal.
+    actualizado = date.today().isoformat()
+    if OUT.exists():
+        try:
+            previo = json.loads(OUT.read_text(encoding="utf-8"))
+            if previo.get("refugios") == refugios and previo.get("municipios") == municipios:
+                actualizado = previo.get("actualizado", actualizado)
+        except (ValueError, OSError):
+            pass
+    payload = {"actualizado": actualizado,
                "refugios": refugios, "municipios": municipios}
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
                    encoding="utf-8")
