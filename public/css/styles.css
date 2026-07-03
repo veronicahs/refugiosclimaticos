@@ -267,10 +267,10 @@ main { min-height: calc(100vh - var(--nav-altura)); }
   padding: 4px 12px;
   border-radius: 999px;
   color: var(--blanco);
-  font-size: 0.78rem;
+  /* Sin mayúsculas forzadas: las palabras largas en caps son difíciles
+     de leer para personas con dislexia */
+  font-size: 0.85rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
 }
 .etiqueta.interior { background: var(--interior); }
 .etiqueta.exterior { background: var(--exterior); }
