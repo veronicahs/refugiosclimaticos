@@ -19,65 +19,69 @@
 <body>
 
 <header class="cabecera">
-  <h1>Refugios Climáticos</h1>
+  <h1 data-i18n="titulo">Refugios Climáticos</h1>
+  <div class="idiomas" role="group" aria-label="Idioma / Llengua">
+    <button id="lang-es" class="lang-btn" type="button" lang="es">ES</button>
+    <button id="lang-ca" class="lang-btn" type="button" lang="ca">CA</button>
+  </div>
   <button id="btn-ubicacion" class="btn-ubicacion" type="button">
-    <span aria-hidden="true">📍</span> <span id="txt-ubicacion">Ubicación…</span>
+    <span aria-hidden="true">📍</span> <span id="txt-ubicacion">…</span>
   </button>
 </header>
 
 <main>
   <!-- MAPA -->
-  <section id="vista-mapa" class="vista activa" aria-label="Mapa de refugios">
-    <div id="mapa" role="application" aria-label="Mapa con refugios climáticos"></div>
+  <section id="vista-mapa" class="vista activa" aria-label="Mapa">
+    <div id="mapa" role="application"></div>
     <div class="leyenda" aria-hidden="true">
-      <span><i class="punto interior"></i> Interior</span>
-      <span><i class="punto exterior"></i> Exterior</span>
-      <span><i class="punto microrrefugio"></i> Microrrefugio</span>
+      <span><i class="punto interior"></i> <span data-i18n="tipoInterior">Interior</span></span>
+      <span><i class="punto exterior"></i> <span data-i18n="tipoExterior">Exterior</span></span>
+      <span><i class="punto microrrefugio"></i> <span data-i18n="tipoMicro">Microrrefugio</span></span>
     </div>
-    <button id="btn-cercano" class="btn-cercano" type="button">
+    <button id="btn-cercano" class="btn-cercano" type="button" data-i18n="btnCercano">
       ❄️ Refugio más cercano
     </button>
   </section>
 
   <!-- LISTA -->
-  <section id="vista-lista" class="vista" aria-label="Lista de refugios">
+  <section id="vista-lista" class="vista" aria-label="Lista">
     <div class="filtros">
-      <div class="filtro-tipos" role="group" aria-label="Filtrar por tipo">
-        <button class="chip activa" data-tipo="" type="button">Todos</button>
-        <button class="chip" data-tipo="interior" type="button">Interior</button>
-        <button class="chip" data-tipo="exterior" type="button">Exterior</button>
+      <div class="filtro-tipos" role="group">
+        <button class="chip activa" data-tipo="" type="button" data-i18n="chipTodos">Todos</button>
+        <button class="chip" data-tipo="interior" type="button" data-i18n="tipoInterior">Interior</button>
+        <button class="chip" data-tipo="exterior" type="button" data-i18n="tipoExterior">Exterior</button>
         <button class="chip" data-tipo="microrrefugio" type="button">Micro</button>
       </div>
       <div class="filtro-linea">
         <label class="check-abierto">
           <input type="checkbox" id="chk-abierto">
-          Abierto ahora <small>(orientativo)</small>
+          <span data-i18n="abiertoAhora">Abierto ahora <small>(orientativo)</small></span>
         </label>
-        <select id="sel-municipio-filtro" aria-label="Filtrar por municipio">
-          <option value="">Todos los municipios</option>
+        <select id="sel-municipio-filtro">
+          <option value="" data-i18n="todosMunicipios">Todos los municipios</option>
         </select>
       </div>
     </div>
     <p id="lista-resumen" class="lista-resumen" role="status"></p>
     <ul id="lista" class="lista"></ul>
-    <button id="btn-mas" class="btn-mas" type="button">Ver más refugios</button>
+    <button id="btn-mas" class="btn-mas" type="button" data-i18n="verMas">Ver más refugios</button>
   </section>
 
   <!-- INFO -->
-  <section id="vista-info" class="vista" aria-label="Información">
+  <section id="vista-info" class="vista" aria-label="Info">
     <div class="info-contenido">
-      <h2>¿Qué es un refugio climático?</h2>
-      <p>Es un espacio público —biblioteca, centro cívico, parque con sombra,
+      <h2 data-i18n="infoTitulo">¿Qué es un refugio climático?</h2>
+      <p data-i18n="infoTexto">Es un espacio público —biblioteca, centro cívico, parque con sombra,
          piscina…— acondicionado para protegerse del calor extremo.
          Es gratuito y abierto a todo el mundo, con especial atención a
          personas mayores, niños y personas vulnerables.</p>
-      <div class="aviso">
+      <div class="aviso" data-i18n="infoAviso">
         <strong>⚠️ Consulta el horario antes de desplazarte.</strong>
         Algunos refugios cierran a mediodía o en agosto, y los horarios
         varían por temporada.
       </div>
-      <h3>Consejos durante una ola de calor</h3>
-      <ul class="consejos">
+      <h3 data-i18n="consejosTitulo">Consejos durante una ola de calor</h3>
+      <ul class="consejos" data-i18n="consejos">
         <li>💧 Bebe agua a sorbos durante todo el día, aunque no tengas sed. Lleva siempre una botella.</li>
         <li>☕ Evita el alcohol y el café: deshidratan.</li>
         <li>🕶️ Evita salir en las horas centrales (13 h – 17 h). Haz los recados a primera hora.</li>
@@ -87,16 +91,14 @@
         <li>🚿 Una ducha fresca o un pañuelo mojado en el cuello refrescan rápido.</li>
         <li>📞 En caso de emergencia, llama al 112.</li>
       </ul>
-      <p class="fuentes">
-        Datos: Generalitat de Catalunya y Ajuntament de Barcelona
-        (datos abiertos). Actualizado: <span id="txt-actualizado">–</span>.
-      </p>
+      <p class="fuentes"><span data-i18n="fuentes">Datos: Generalitat de Catalunya y Ajuntament de Barcelona
+        (datos abiertos). Actualizado:</span> <span id="txt-actualizado">–</span>.</p>
     </div>
   </section>
 
   <!-- DETALLE (panel superpuesto) -->
-  <section id="vista-detalle" class="detalle" aria-label="Detalle del refugio" hidden>
-    <button id="btn-volver" class="btn-volver" type="button">← Volver</button>
+  <section id="vista-detalle" class="detalle" aria-label="Detalle" hidden>
+    <button id="btn-volver" class="btn-volver" type="button" data-i18n="volver">← Volver</button>
     <div class="detalle-contenido">
       <span id="det-tipo" class="etiqueta"></span>
       <h2 id="det-nombre"></h2>
@@ -104,11 +106,11 @@
       <p id="det-distancia" class="det-linea det-distancia"></p>
       <div id="det-caract" class="det-caract"></div>
       <div id="det-horario-bloque">
-        <h3>Horario</h3>
+        <h3 data-i18n="horarioTitulo">Horario</h3>
         <p id="det-horario" class="det-horario"></p>
-        <p class="aviso-mini">⚠️ Puede variar por temporada. Confírmalo antes de ir.</p>
+        <p class="aviso-mini" data-i18n="horarioAviso">⚠️ Puede variar por temporada. Confírmalo antes de ir.</p>
       </div>
-      <a id="btn-llegar" class="btn-llegar" href="#" target="_blank" rel="noopener">
+      <a id="btn-llegar" class="btn-llegar" href="#" target="_blank" rel="noopener" data-i18n="comoLlegar">
         🚶 Cómo llegar
       </a>
     </div>
@@ -116,26 +118,26 @@
 </main>
 
 <!-- Navegación inferior -->
-<nav class="navegacion" aria-label="Navegación principal">
+<nav class="navegacion" aria-label="Menú">
   <button id="nav-mapa" class="nav-btn activa" type="button" aria-pressed="true">
-    <span class="nav-icono" aria-hidden="true">🗺️</span> Mapa
+    <span class="nav-icono" aria-hidden="true">🗺️</span> <span data-i18n="navMapa">Mapa</span>
   </button>
   <button id="nav-lista" class="nav-btn" type="button" aria-pressed="false">
-    <span class="nav-icono" aria-hidden="true">📋</span> Lista
+    <span class="nav-icono" aria-hidden="true">📋</span> <span data-i18n="navLista">Lista</span>
   </button>
   <button id="nav-info" class="nav-btn" type="button" aria-pressed="false">
-    <span class="nav-icono" aria-hidden="true">ℹ️</span> Info
+    <span class="nav-icono" aria-hidden="true">ℹ️</span> <span data-i18n="navInfo">Info</span>
   </button>
 </nav>
 
 <!-- Selector manual de municipio (fallback de geolocalización) -->
 <dialog id="dialogo-municipio">
-  <h2>¿Dónde estás?</h2>
-  <p>No tenemos tu ubicación. Elige tu municipio para calcular distancias:</p>
-  <select id="sel-municipio" size="1" aria-label="Selecciona tu municipio"></select>
+  <h2 data-i18n="dondeEstas">¿Dónde estás?</h2>
+  <p data-i18n="dondeEstasTexto">No tenemos tu ubicación. Elige tu municipio para calcular distancias:</p>
+  <select id="sel-municipio" size="1"></select>
   <div class="dialogo-botones">
-    <button id="btn-municipio-ok" class="btn-primario" type="button">Aceptar</button>
-    <button id="btn-reintentar-gps" class="btn-secundario" type="button">📍 Usar mi ubicación</button>
+    <button id="btn-municipio-ok" class="btn-primario" type="button" data-i18n="aceptar">Aceptar</button>
+    <button id="btn-reintentar-gps" class="btn-secundario" type="button" data-i18n="usarGps">📍 Usar mi ubicación</button>
   </div>
 </dialog>
 

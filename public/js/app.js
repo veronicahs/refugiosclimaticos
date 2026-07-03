@@ -3,7 +3,108 @@
   'use strict';
 
   var COLORES = { interior: '#1565c0', exterior: '#1b7a43', microrrefugio: '#6a3ab2' };
-  var NOMBRES_TIPO = { interior: 'Interior', exterior: 'Exterior', microrrefugio: 'Microrrefugio' };
+
+  /* ---------- idiomas (castellano / catalán) ---------- */
+  var TEXTOS = {
+    es: {
+      docTitulo: 'Refugios Climáticos Cataluña',
+      tipos: { interior: 'Interior', exterior: 'Exterior', microrrefugio: 'Microrrefugio' },
+      aPie: 'a pie',
+      verDetalle: 'Ver detalle',
+      refugio: 'refugio', refugios: 'refugios',
+      ordenados: 'ordenados por distancia desde',
+      soloAbiertos: 'solo con horario que indica apertura ahora',
+      abiertoTag: '✓ Abierto ahora',
+      miUbicacion: 'Mi ubicación', buscando: 'Buscando…', elegirMunicipio: 'Elegir municipio',
+      errorCarga: 'No se han podido cargar los datos de refugios. Revisa tu conexión e inténtalo de nuevo.',
+      ui: {
+        titulo: 'Refugios Climáticos',
+        tipoInterior: 'Interior', tipoExterior: 'Exterior', tipoMicro: 'Microrrefugio',
+        btnCercano: '❄️ Refugio más cercano',
+        chipTodos: 'Todos',
+        abiertoAhora: 'Abierto ahora <small>(orientativo)</small>',
+        todosMunicipios: 'Todos los municipios',
+        verMas: 'Ver más refugios',
+        infoTitulo: '¿Qué es un refugio climático?',
+        infoTexto: 'Es un espacio público —biblioteca, centro cívico, parque con sombra, ' +
+          'piscina…— acondicionado para protegerse del calor extremo. Es gratuito y abierto ' +
+          'a todo el mundo, con especial atención a personas mayores, niños y personas vulnerables.',
+        infoAviso: '<strong>⚠️ Consulta el horario antes de desplazarte.</strong> ' +
+          'Algunos refugios cierran a mediodía o en agosto, y los horarios varían por temporada.',
+        consejosTitulo: 'Consejos durante una ola de calor',
+        consejos:
+          '<li>💧 Bebe agua a sorbos durante todo el día, aunque no tengas sed. Lleva siempre una botella.</li>' +
+          '<li>☕ Evita el alcohol y el café: deshidratan.</li>' +
+          '<li>🕶️ Evita salir en las horas centrales (13 h – 17 h). Haz los recados a primera hora.</li>' +
+          '<li>👕 Ropa clara y ligera (algodón o lino), sombrero y crema solar factor 50.</li>' +
+          '<li>🍉 Come ligero: fruta, ensaladas, gazpacho. Evita comidas calientes y pesadas.</li>' +
+          '<li>🏠 En casa: persianas cerradas de día y ventila por la noche.</li>' +
+          '<li>🚿 Una ducha fresca o un pañuelo mojado en el cuello refrescan rápido.</li>' +
+          '<li>📞 En caso de emergencia, llama al 112.</li>',
+        fuentes: 'Datos: Generalitat de Catalunya y Ajuntament de Barcelona (datos abiertos). Actualizado:',
+        volver: '← Volver',
+        horarioTitulo: 'Horario',
+        horarioAviso: '⚠️ Puede variar por temporada. Confírmalo antes de ir.',
+        comoLlegar: '🚶 Cómo llegar',
+        navMapa: 'Mapa', navLista: 'Lista', navInfo: 'Info',
+        dondeEstas: '¿Dónde estás?',
+        dondeEstasTexto: 'No tenemos tu ubicación. Elige tu municipio para calcular distancias:',
+        aceptar: 'Aceptar',
+        usarGps: '📍 Usar mi ubicación'
+      }
+    },
+    ca: {
+      docTitulo: 'Refugis Climàtics Catalunya',
+      tipos: { interior: 'Interior', exterior: 'Exterior', microrrefugio: 'Microrefugi' },
+      aPie: 'a peu',
+      verDetalle: 'Veure detall',
+      refugio: 'refugi', refugios: 'refugis',
+      ordenados: 'ordenats per distància des de',
+      soloAbiertos: 'només amb horari que indica obertura ara',
+      abiertoTag: '✓ Obert ara',
+      miUbicacion: 'La meva ubicació', buscando: 'Cercant…', elegirMunicipio: 'Triar municipi',
+      errorCarga: "No s'han pogut carregar les dades dels refugis. Revisa la connexió i torna-ho a provar.",
+      ui: {
+        titulo: 'Refugis Climàtics',
+        tipoInterior: 'Interior', tipoExterior: 'Exterior', tipoMicro: 'Microrefugi',
+        btnCercano: '❄️ Refugi més proper',
+        chipTodos: 'Tots',
+        abiertoAhora: 'Obert ara <small>(orientatiu)</small>',
+        todosMunicipios: 'Tots els municipis',
+        verMas: 'Veure més refugis',
+        infoTitulo: 'Què és un refugi climàtic?',
+        infoTexto: 'És un espai públic —biblioteca, centre cívic, parc amb ombra, ' +
+          'piscina…— condicionat per protegir-se de la calor extrema. És gratuït i obert ' +
+          'a tothom, amb especial atenció a la gent gran, els infants i les persones vulnerables.',
+        infoAviso: "<strong>⚠️ Consulta l'horari abans de desplaçar-te.</strong> " +
+          "Alguns refugis tanquen al migdia o a l'agost, i els horaris varien segons la temporada.",
+        consejosTitulo: 'Consells durant una onada de calor',
+        consejos:
+          '<li>💧 Beu aigua a glops durant tot el dia, encara que no tinguis set. Porta sempre una ampolla.</li>' +
+          "<li>☕ Evita l'alcohol i el cafè: deshidraten.</li>" +
+          '<li>🕶️ Evita sortir a les hores centrals (13 h – 17 h). Fes els encàrrecs a primera hora.</li>' +
+          '<li>👕 Roba clara i lleugera (cotó o lli), barret i crema solar factor 50.</li>' +
+          '<li>🍉 Menja lleuger: fruita, amanides, gaspatxo. Evita àpats calents i pesats.</li>' +
+          '<li>🏠 A casa: persianes tancades de dia i ventila a la nit.</li>' +
+          '<li>🚿 Una dutxa fresca o un mocador mullat al coll refresquen ràpid.</li>' +
+          "<li>📞 En cas d'emergència, truca al 112.</li>",
+        fuentes: 'Dades: Generalitat de Catalunya i Ajuntament de Barcelona (dades obertes). Actualitzat:',
+        volver: '← Torna',
+        horarioTitulo: 'Horari',
+        horarioAviso: '⚠️ Pot variar segons la temporada. Confirma-ho abans d\'anar-hi.',
+        comoLlegar: '🚶 Com arribar-hi',
+        navMapa: 'Mapa', navLista: 'Llista', navInfo: 'Info',
+        dondeEstas: 'On ets?',
+        dondeEstasTexto: 'No tenim la teva ubicació. Tria el teu municipi per calcular les distàncies:',
+        aceptar: "D'acord",
+        usarGps: '📍 Fes servir la meva ubicació'
+      }
+    }
+  };
+
+  var idioma = 'es';
+  try { idioma = localStorage.getItem('idioma') === 'ca' ? 'ca' : 'es'; } catch (e) {}
+  function T() { return TEXTOS[idioma]; }
   var LOTE_LISTA = 30;            // tarjetas por página en la lista
   var MIN_A_PIE_POR_KM = 12;      // ~5 km/h
 
@@ -32,14 +133,44 @@
   function textoDistancia(km) {
     if (km == null) return '';
     var min = Math.round(km * MIN_A_PIE_POR_KM);
-    if (km < 1) return Math.round(km * 1000) + ' m · ' + min + ' min a pie';
+    if (km < 1) return Math.round(km * 1000) + ' m · ' + min + ' min ' + T().aPie;
     return km.toFixed(1).replace('.', ',') + ' km · ' +
-           (min >= 90 ? '+1 h' : min + ' min') + ' a pie';
+           (min >= 90 ? '+1 h' : min + ' min') + ' ' + T().aPie;
   }
 
   function distanciaDe(r) {
     if (!usuario) return null;
     return haversineKm(usuario.lat, usuario.lon, r.lat, r.lon);
+  }
+
+  function etiquetaUsuario() {
+    return usuario.esGPS ? T().miUbicacion : usuario.etiqueta;
+  }
+
+  /* Aplica el idioma a toda la interfaz: textos estáticos (data-i18n)
+     y regeneración de los textos dinámicos ya pintados. */
+  function aplicarIdioma(lang) {
+    idioma = TEXTOS[lang] ? lang : 'es';
+    try { localStorage.setItem('idioma', idioma); } catch (e) {}
+    document.documentElement.lang = idioma;
+    document.title = T().docTitulo;
+    var ui = T().ui;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var clave = el.getAttribute('data-i18n');
+      if (ui[clave]) el.innerHTML = ui[clave];
+    });
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.classList.toggle('activa', b.id === 'lang-' + idioma);
+      b.setAttribute('aria-pressed', String(b.id === 'lang-' + idioma));
+    });
+    $('txt-ubicacion').textContent = usuario ? etiquetaUsuario() : T().elegirMunicipio;
+    if (mapa) {
+      refugios.forEach(function (r) {
+        var m = marcadoresPorId[r.id];
+        if (m) m.setPopupContent(popupDe(r));
+      });
+    }
+    if (refugios.length) pintarLista();
   }
 
   /* "Abierto ahora" orientativo: busca rangos horarios en el texto libre
@@ -118,9 +249,9 @@
   function popupDe(r) {
     var d = distanciaDe(r);
     return '<p class="popup-nombre">' + escapar(r.nombre) + '</p>' +
-           '<span class="etiqueta ' + r.tipo + '">' + NOMBRES_TIPO[r.tipo] + '</span>' +
+           '<span class="etiqueta ' + r.tipo + '">' + T().tipos[r.tipo] + '</span>' +
            (d != null ? '<p style="margin:6px 0 0;font-weight:700">' + textoDistancia(d) + '</p>' : '') +
-           '<button class="popup-btn" data-id="' + r.id + '" type="button">Ver detalle</button>';
+           '<button class="popup-btn" data-id="' + r.id + '" type="button">' + T().verDetalle + '</button>';
   }
 
   function escapar(s) {
@@ -170,19 +301,19 @@
 
   function pedirUbicacion() {
     if (!('geolocation' in navigator)) { abrirDialogoMunicipio(); return; }
-    $('txt-ubicacion').textContent = 'Buscando…';
+    $('txt-ubicacion').textContent = T().buscando;
     navigator.geolocation.getCurrentPosition(
       function (pos) {
         usuario = {
           lat: pos.coords.latitude, lon: pos.coords.longitude,
-          etiqueta: 'Mi ubicación', esGPS: true
+          etiqueta: '', esGPS: true
         };
-        $('txt-ubicacion').textContent = 'Mi ubicación';
+        $('txt-ubicacion').textContent = T().miUbicacion;
         pintarUsuario();
         pintarLista();
       },
       function () {
-        $('txt-ubicacion').textContent = 'Elegir municipio';
+        $('txt-ubicacion').textContent = T().elegirMunicipio;
         abrirDialogoMunicipio();
       },
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 }
@@ -237,9 +368,10 @@
     var res = refugiosFiltrados();
     var ul = $('lista');
     ul.innerHTML = '';
-    $('lista-resumen').textContent = res.length + ' refugio' + (res.length === 1 ? '' : 's') +
-      (usuario ? ' · ordenados por distancia desde ' + usuario.etiqueta : '') +
-      (filtro.abierto ? ' · solo con horario que indica apertura ahora' : '');
+    $('lista-resumen').textContent = res.length + ' ' +
+      (res.length === 1 ? T().refugio : T().refugios) +
+      (usuario ? ' · ' + T().ordenados + ' ' + etiquetaUsuario() : '') +
+      (filtro.abierto ? ' · ' + T().soloAbiertos : '');
 
     res.slice(0, listaVisible).forEach(function (r) {
       var li = document.createElement('li');
@@ -252,8 +384,8 @@
           '</div>' +
           '<p class="tarjeta-direccion">' + escapar(r.direccion || r.municipio) +
             (r.municipio !== 'Barcelona' && r.direccion ? ' · ' + escapar(r.municipio) : '') + '</p>' +
-          '<span class="etiqueta ' + r.tipo + '">' + NOMBRES_TIPO[r.tipo] + '</span>' +
-          (abierto === true ? '<span class="abierto">✓ Abierto ahora</span>' : '') +
+          '<span class="etiqueta ' + r.tipo + '">' + T().tipos[r.tipo] + '</span>' +
+          (abierto === true ? '<span class="abierto">' + T().abiertoTag + '</span>' : '') +
         '</button>';
       li.firstChild.addEventListener('click', function () { abrirDetalle(r); });
       ul.appendChild(li);
@@ -267,7 +399,7 @@
     vistaAnterior = document.querySelector('.vista.activa').id.replace('vista-', '');
     $('det-nombre').textContent = r.nombre;
     var et = $('det-tipo');
-    et.textContent = NOMBRES_TIPO[r.tipo];
+    et.textContent = T().tipos[r.tipo];
     et.className = 'etiqueta ' + r.tipo;
     $('det-direccion').textContent = '📍 ' + (r.direccion ? r.direccion + ' · ' : '') + r.municipio;
     var d = distanciaDe(r);
@@ -315,6 +447,11 @@
   /* ---------- eventos ---------- */
 
   function conectarEventos() {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        aplicarIdioma(b.id.replace('lang-', ''));
+      });
+    });
     $('nav-mapa').addEventListener('click', function () { mostrarVista('mapa'); });
     $('nav-lista').addEventListener('click', function () { mostrarVista('lista'); });
     $('nav-info').addEventListener('click', function () { mostrarVista('info'); });
@@ -360,12 +497,13 @@
     .then(function () {
       iniciarMapa();
       conectarEventos();
+      aplicarIdioma(idioma);
       pedirUbicacion();
     })
     .catch(function (err) {
       document.body.insertAdjacentHTML('afterbegin',
         '<div style="padding:20px;background:#fdeaea;color:#7c1616;font-weight:700">' +
-        'No se han podido cargar los datos de refugios. Revisa tu conexión e inténtalo de nuevo.</div>');
+        T().errorCarga + '</div>');
       console.error('Error cargando datos:', err);
     });
 
