@@ -451,6 +451,23 @@ main { min-height: calc(100vh - var(--nav-altura)); }
 .btn-primario { border: 0; background: var(--azul-oscuro); color: var(--blanco); }
 .btn-secundario { border: 2px solid var(--azul-oscuro); background: var(--blanco); color: var(--azul-oscuro); }
 
+/* ---------- Móvil: cabecera en dos filas para que nada se corte ---------- */
+@media (max-width: 560px) {
+  .cabecera { flex-wrap: wrap; row-gap: 8px; }
+  .cabecera h1 {
+    flex: 1 0 100%;
+    white-space: normal;
+    text-align: center;
+    font-size: 1.15rem;
+  }
+  .btn-ubicacion { flex: 1; max-width: none; }
+  main { min-height: 0; }
+  #mapa {
+    height: calc(100vh - var(--nav-altura) - 108px);
+    height: calc(100dvh - var(--nav-altura) - 108px);
+  }
+}
+
 /* ---------- Escritorio ---------- */
 @media (min-width: 900px) {
   html { font-size: 125%; } /* 20px con la letra por defecto del navegador */
