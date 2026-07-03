@@ -1,0 +1,458 @@
+{
+  "fuente": "https://www.lisboa.pt/ondas-de-calor-medidas-de-autoprotecao",
+  "extraido": "2026-07-03",
+  "nota": "Lista oficial de la red de refugios climaticos de la Camara de Lisboa. Sin coordenadas: geolocalizar cruzando con las capas ArcGIS documentadas en README.md",
+  "total": 90,
+  "refugios": [
+    {
+      "nombre": "Parque do Alvito",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Miradouro dos Montes Claros",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Keil do Amaral",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Mata de São Domingos de Benfica",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque Silva Porto",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque Bensaúde",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim Palácio Beau-Séjour",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim Professor Francisco Caldeira Cabral",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque da Quinta das Conchas e dos Lilases",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque Oeste",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim Bordallo Pinheiro",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim do Campo Grande",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim da Fundação Calouste Gulbenkian",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque Eduardo VII",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Estufa Fria",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Tapada das Necessidades",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque Verde de Carnide",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque dos Moinhos de Santana",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Quinta Pedagógica de Lisboa",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Quinta Conde de Arcos",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim da Estrela",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim Vasco da Gama – Rua Vieira Portuense",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim Afonso de Albuquerque",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim do Príncipe Real",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim do Torel",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Avenida da Liberdade",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim Braamcamp Freire",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque da Bela Vista",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque Urbano do Vale da Montanha",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque Urbano do Tejo",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque do Vale do Silêncio",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim da Quinta de Nossa Senhora da Paz",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque José Gomes Ferreira",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque Urbano Mar e Vila",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque da Mata de Madre Deus",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim da Cerca da Graça",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim Botto Machado",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim das Amoreiras",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim Fialho de Almeida",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Jardim Nuno Álvares",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Parque Urbano Gonçalo Ribeiro Telles",
+      "tipo": "exterior",
+      "grupo": "espacios verdes"
+    },
+    {
+      "nombre": "Arquivo Municipal de Lisboa",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Arquivo de Lisboa | Fotográfico",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Arquivo de Lisboa | Videoteca",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca Camões",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca de Alcântara",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca de Belém",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca de Marvila",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca António Mega Ferreira",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca dos Coruchéus",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca Orlando Ribeiro",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Lisboa Cultura – Livraria",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca Palácio Galveias",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca Penha de França",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Hemeroteca de Lisboa",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca David Mourão-Ferreira",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca de São Lázaro",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca dos Olivais",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca/Espaço Cultural Cinema Europa",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca Maria Keil",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Biblioteca Natália Correia",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Gabinete de Estudos Olisiponenses",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Avenidas | Um Teatro em Cada Bairro",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Quinta Alegre | Um Teatro em Cada Bairro",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Coruchéus | Um Teatro em Cada Bairro",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Polo Cultural Gaivotas | Boavista",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Casa do Jardim da Estrela | Um Teatro em Cada Bairro",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "MUDE - Museu do Design",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Museu de Lisboa - Palácio Pimenta",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Museu de Lisboa - Santo António",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Casa dos Bicos",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Museu de Lisboa - Teatro Romano",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Museu do Aljube - Resistência e Liberdade",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Museu Bordalo Pinheiro",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Museu da Marioneta",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Pavilhão Julião Sarmento",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Atelier-Museu Júlio Pomar",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Museu do Fado",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Padrão dos Descobrimentos",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Castelo de São Jorge",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Casa Fernando Pessoa",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Galeria Quadrum",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Galeria da Boavista",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Pavilhão Branco (jardins do Palácio Pimenta)",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Espaço Coleção Arte Contemporânea – Lisboa Cultura",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Torreão Nascente da Cordoaria Nacional",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Cinema São Jorge",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Teatro Luís de Camões (LU.CA)",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Teatro Municipal São Luiz",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    },
+    {
+      "nombre": "Teatro do Bairro Alto",
+      "tipo": "interior",
+      "grupo": "equipamiento cultural"
+    }
+  ]
+}
