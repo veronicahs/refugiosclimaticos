@@ -284,10 +284,14 @@
     var lienzo = L.canvas({ padding: 0.4 });
     capaMarcadores = L.layerGroup().addTo(mapa);
     refugios.forEach(function (r) {
+      // Los microrrefugios llevan borde oscuro (los demás blanco): pista
+      // de luminosidad además del color, distinguible con daltonismo.
+      var borde = r.tipo === 'microrrefugio' ? '#0e2038' : '#ffffff';
       var marcador = L.circleMarker([r.lat, r.lon], {
-        renderer: lienzo, radius: 8, weight: 2, color: '#ffffff',
+        renderer: lienzo, radius: 8, weight: 2, color: borde,
         fillColor: COLORES[r.tipo] || '#555', fillOpacity: 0.95
       });
+      marcador._borde = borde;
       marcador.bindPopup(popupDe(r), { maxWidth: 260 });
       marcador.on('popupopen', function () {
         var btn = document.querySelector('.popup-btn[data-id="' + r.id + '"]');
@@ -342,7 +346,9 @@
     if (!mejor) return;
     mostrarVista('mapa');
     var m = marcadoresPorId[mejor.id];
-    if (marcadorDestacado) marcadorDestacado.setStyle({ radius: 8, weight: 2, color: '#ffffff' });
+    if (marcadorDestacado) {
+      marcadorDestacado.setStyle({ radius: 8, weight: 2, color: marcadorDestacado._borde });
+    }
     m.setStyle({ radius: 13, weight: 4, color: '#e65100' });
     marcadorDestacado = m;
     mapa.setView([mejor.lat, mejor.lon], 16);

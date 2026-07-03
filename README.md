@@ -48,6 +48,18 @@ python -m http.server 8080
 Repositorio listo para Vercel (`vercel.json`) o Netlify (`netlify.toml`):
 ambos publican la carpeta `public/` sin paso de build.
 
+**Importante:** al cambiar cualquier fichero de la app (html/css/js) hay que
+subir el número de `VERSION` en `public/sw.js`. Si no, los usuarios que ya
+tengan la app instalada seguirán viendo la versión antigua cacheada por el
+service worker. (Los datos no lo necesitan: van con estrategia red-primero.)
+
+## Idiomas
+
+Castellano, catalán e inglés, con toggle ES/CA/EN en la cabecera y
+preferencia guardada en localStorage. Los textos estáticos usan atributos
+`data-i18n` en el HTML y los dinámicos salen del diccionario `TEXTOS` de
+`public/js/app.js` — para añadir o tocar traducciones, todo está ahí.
+
 ## Notas de diseño
 
 - El filtro "Abierto ahora" es **orientativo**: infiere rangos horarios del
@@ -56,3 +68,8 @@ ambos publican la carpeta `public/` sin paso de build.
 - Cálculo de distancias con fórmula de Haversine; tiempo a pie a ~5 km/h.
 - Mapa Leaflet + OpenStreetMap (sin API key). Los 2.400 marcadores se
   dibujan en un renderer canvas para que vaya fluido en móviles.
+- Accesibilidad: texto grande con base en `%` (respeta el tamaño de letra
+  del navegador del usuario), alto contraste, botones táctiles ≥44px, sin
+  mayúsculas forzadas en palabras largas (dislexia), el tipo de refugio
+  nunca se comunica solo con color (daltonismo) y el zoom táctil no está
+  bloqueado.
