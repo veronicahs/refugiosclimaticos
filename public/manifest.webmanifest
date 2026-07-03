@@ -1,8 +1,8 @@
 {
-  "name": "Refugios Climáticos Cataluña",
-  "short_name": "Refugios",
-  "description": "Encuentra el refugio climático más cercano en Cataluña durante olas de calor.",
-  "lang": "es",
+  "name": "Refugis Climàtics Catalunya",
+  "short_name": "Refugis",
+  "description": "Troba el refugi climàtic més proper a Catalunya durant les onades de calor.",
+  "lang": "ca",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

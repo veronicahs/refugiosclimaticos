@@ -149,7 +149,9 @@
     }
   };
 
-  var idioma = 'es';
+  // Catalán por defecto (los datos y el público principal son de Cataluña);
+  // si el usuario ya eligió idioma en el toggle, se respeta el guardado.
+  var idioma = 'ca';
   try {
     var guardado = localStorage.getItem('idioma');
     if (TEXTOS[guardado]) idioma = guardado;
@@ -551,6 +553,7 @@
 
   /* ---------- arranque ---------- */
 
+  aplicarIdioma(idioma); // aplicar cuanto antes para no mostrar otro idioma un instante
   cargarDatos()
     .then(function () {
       iniciarMapa();
