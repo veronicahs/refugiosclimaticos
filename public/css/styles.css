@@ -19,7 +19,9 @@
 
 * { box-sizing: border-box; }
 
-html { font-size: 19px; }
+/* Porcentaje, no px: así se respeta el tamaño de letra que el usuario
+   tenga configurado en su navegador (poca visión). 118.75% = 19px. */
+html { font-size: 118.75%; }
 
 body {
   margin: 0;
@@ -144,7 +146,17 @@ main { min-height: calc(100vh - var(--nav-altura)); }
 }
 .punto.interior { background: var(--interior); }
 .punto.exterior { background: var(--exterior); }
-.punto.microrrefugio { background: var(--micro); }
+/* Borde oscuro en microrrefugios: pista extra además del color (daltonismo) */
+.punto.microrrefugio { background: var(--micro); border-color: var(--texto); }
+
+/* Botones de zoom del mapa más grandes (mínimo táctil 44px, poca visión) */
+.leaflet-bar a,
+.leaflet-touch .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 24px;
+}
 
 .btn-cercano {
   position: absolute;
@@ -441,7 +453,7 @@ main { min-height: calc(100vh - var(--nav-altura)); }
 
 /* ---------- Escritorio ---------- */
 @media (min-width: 900px) {
-  html { font-size: 20px; }
+  html { font-size: 125%; } /* 20px con la letra por defecto del navegador */
   .cabecera h1 { font-size: 1.4rem; }
   #mapa { height: calc(100vh - var(--nav-altura) - 76px); }
 }
