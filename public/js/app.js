@@ -99,11 +99,61 @@
         aceptar: "D'acord",
         usarGps: '📍 Fes servir la meva ubicació'
       }
+    },
+    en: {
+      docTitulo: 'Climate Shelters Catalonia',
+      tipos: { interior: 'Indoor', exterior: 'Outdoor', microrrefugio: 'Micro-shelter' },
+      aPie: 'walk', coma: false,
+      verDetalle: 'View details',
+      refugio: 'shelter', refugios: 'shelters',
+      ordenados: 'sorted by distance from',
+      soloAbiertos: 'only those whose hours suggest they are open now',
+      abiertoTag: '✓ Open now',
+      miUbicacion: 'My location', buscando: 'Locating…', elegirMunicipio: 'Choose town',
+      errorCarga: 'Could not load shelter data. Check your connection and try again.',
+      ui: {
+        titulo: 'Climate Shelters',
+        tipoInterior: 'Indoor', tipoExterior: 'Outdoor', tipoMicro: 'Micro-shelter',
+        btnCercano: '❄️ Nearest shelter',
+        chipTodos: 'All',
+        abiertoAhora: 'Open now <small>(approximate)</small>',
+        todosMunicipios: 'All municipalities',
+        verMas: 'Show more shelters',
+        infoTitulo: 'What is a climate shelter?',
+        infoTexto: 'A public space —library, community centre, shaded park, swimming ' +
+          'pool…— equipped to protect you from extreme heat. It is free and open to ' +
+          'everyone, with special attention to older people, children and vulnerable people.',
+        infoAviso: '<strong>⚠️ Check opening hours before you go.</strong> ' +
+          'Some shelters close at midday or in August, and hours change with the season.',
+        consejosTitulo: 'Tips during a heatwave',
+        consejos:
+          '<li>💧 Sip water throughout the day, even if you are not thirsty. Always carry a bottle.</li>' +
+          '<li>☕ Avoid alcohol and coffee: they dehydrate you.</li>' +
+          '<li>🕶️ Avoid going out in the hottest hours (1 pm – 5 pm). Run errands early in the morning.</li>' +
+          '<li>👕 Wear light, pale clothing (cotton or linen), a hat and SPF 50 sunscreen.</li>' +
+          '<li>🍉 Eat light: fruit, salads, gazpacho. Avoid hot, heavy meals.</li>' +
+          '<li>🏠 At home: keep blinds closed by day and ventilate at night.</li>' +
+          '<li>🚿 A cool shower or a wet scarf around your neck cools you down fast.</li>' +
+          '<li>📞 In an emergency, call 112.</li>',
+        fuentes: 'Data: Government of Catalonia and Barcelona City Council (open data). Updated:',
+        volver: '← Back',
+        horarioTitulo: 'Opening hours',
+        horarioAviso: '⚠️ May change with the season. Confirm before you go.',
+        comoLlegar: '🚶 Get directions',
+        navMapa: 'Map', navLista: 'List', navInfo: 'Info',
+        dondeEstas: 'Where are you?',
+        dondeEstasTexto: "We don't have your location. Choose your municipality to calculate distances:",
+        aceptar: 'OK',
+        usarGps: '📍 Use my location'
+      }
     }
   };
 
   var idioma = 'es';
-  try { idioma = localStorage.getItem('idioma') === 'ca' ? 'ca' : 'es'; } catch (e) {}
+  try {
+    var guardado = localStorage.getItem('idioma');
+    if (TEXTOS[guardado]) idioma = guardado;
+  } catch (e) {}
   function T() { return TEXTOS[idioma]; }
   var LOTE_LISTA = 30;            // tarjetas por página en la lista
   var MIN_A_PIE_POR_KM = 12;      // ~5 km/h
@@ -134,7 +184,9 @@
     if (km == null) return '';
     var min = Math.round(km * MIN_A_PIE_POR_KM);
     if (km < 1) return Math.round(km * 1000) + ' m · ' + min + ' min ' + T().aPie;
-    return km.toFixed(1).replace('.', ',') + ' km · ' +
+    var kmTxt = km.toFixed(1);
+    if (T().coma !== false) kmTxt = kmTxt.replace('.', ',');
+    return kmTxt + ' km · ' +
            (min >= 90 ? '+1 h' : min + ' min') + ' ' + T().aPie;
   }
 
