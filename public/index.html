@@ -34,10 +34,23 @@
   <!-- MAPA -->
   <section id="vista-mapa" class="vista activa" aria-label="Mapa">
     <div id="mapa" role="application"></div>
-    <div class="leyenda" aria-hidden="true">
-      <span><i class="punto interior"></i> <span data-i18n="tipoInterior">Interior</span></span>
-      <span><i class="punto exterior"></i> <span data-i18n="tipoExterior">Exterior</span></span>
-      <span><i class="punto microrrefugio"></i> <span data-i18n="tipoMicro">Microrrefugio</span></span>
+    <div class="mapa-filtros">
+      <input id="busca-municipio" class="busca-municipio" type="search"
+             list="lista-municipios" autocomplete="off"
+             data-i18n-placeholder="buscarMunicipio" placeholder="🔍 Cerca un municipi…"
+             aria-label="Cerca un municipi">
+      <datalist id="lista-municipios"></datalist>
+      <div class="chips-mapa" role="group">
+        <button class="chip chip-mapa activa" data-tipo="" type="button" data-i18n="chipTodos">Tots</button>
+        <button class="chip chip-mapa" data-tipo="interior" type="button">
+          <i class="punto interior"></i> <span data-i18n="tipoInterior">Interior</span></button>
+        <button class="chip chip-mapa" data-tipo="exterior" type="button">
+          <i class="punto exterior"></i> <span data-i18n="tipoExterior">Exterior</span></button>
+        <button class="chip chip-mapa" data-tipo="microrrefugio" type="button">
+          <i class="punto microrrefugio"></i> Micro</button>
+        <button id="chip-abierto" class="chip chip-mapa" type="button">
+          ✓ <span data-i18n="abiertoCorto">Obert ara</span></button>
+      </div>
     </div>
     <button id="btn-cercano" class="btn-cercano" type="button" data-i18n="btnCercano">
       ❄️ Refugio más cercano

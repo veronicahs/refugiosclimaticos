@@ -117,20 +117,46 @@ main { min-height: calc(100vh - var(--nav-altura)); }
   background: #dce9f7;
 }
 
-.leyenda {
+/* Barra de filtros sobre el mapa: buscador de municipio + chips de tipo
+   (los puntos de color de los chips hacen también de leyenda) */
+.mapa-filtros {
   position: absolute;
   top: 10px;
+  left: 10px;
   right: 10px;
-  z-index: 500;
+  z-index: 600;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid var(--borde);
-  border-radius: 10px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  gap: 8px;
+  pointer-events: none;
+}
+.mapa-filtros > * { pointer-events: auto; }
+
+.busca-municipio {
+  width: 100%;
+  max-width: 420px;
+  min-height: 52px;
+  padding: 8px 18px;
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 999px;
+  background: var(--blanco);
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+
+.chips-mapa {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.chips-mapa::-webkit-scrollbar { display: none; }
+.chips-mapa .chip {
+  flex-shrink: 0;
   box-shadow: var(--sombra);
 }
 
@@ -144,6 +170,8 @@ main { min-height: calc(100vh - var(--nav-altura)); }
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
   vertical-align: -2px;
 }
+.chip.activa .punto { border-color: var(--blanco); }
+
 .punto.interior { background: var(--interior); }
 .punto.exterior { background: var(--exterior); }
 /* Borde oscuro en microrrefugios: pista extra además del color (daltonismo) */
@@ -466,6 +494,8 @@ main { min-height: calc(100vh - var(--nav-altura)); }
     height: calc(100vh - var(--nav-altura) - 108px);
     height: calc(100dvh - var(--nav-altura) - 108px);
   }
+  /* que el zoom no choque con el botón "Refugio más cercano" */
+  .leaflet-bottom.leaflet-left .leaflet-control-zoom { margin-bottom: 94px; }
 }
 
 /* ---------- Escritorio ---------- */

@@ -6,7 +6,7 @@
 
 // Subir el número de versión con cada cambio en la app (html/css/js)
 // para que el service worker sustituya la caché de los usuarios.
-var VERSION = 'refugios-v5';
+var VERSION = 'refugios-v6';
 var CACHE_APP = VERSION + '-app';
 var CACHE_TILES = VERSION + '-tiles';
 var MAX_TILES = 300;
@@ -52,7 +52,11 @@ function limitarCache(nombre, max) {
   });
 }
 
+// En localhost no interceptamos: así el desarrollo ve siempre lo último
+var ES_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
+
 self.addEventListener('fetch', function (e) {
+  if (ES_DEV) return;
   var url = e.request.url;
   if (e.request.method !== 'GET') return;
 

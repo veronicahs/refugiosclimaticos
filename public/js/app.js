@@ -50,7 +50,9 @@
         dondeEstas: '¿Dónde estás?',
         dondeEstasTexto: 'No tenemos tu ubicación. Elige tu municipio para calcular distancias:',
         aceptar: 'Aceptar',
-        usarGps: '📍 Usar mi ubicación'
+        usarGps: '📍 Usar mi ubicación',
+        abiertoCorto: 'Abierto ahora',
+        buscarMunicipio: '🔍 Buscar un municipio…'
       }
     },
     ca: {
@@ -97,7 +99,9 @@
         dondeEstas: 'On ets?',
         dondeEstasTexto: 'No tenim la teva ubicació. Tria el teu municipi per calcular les distàncies:',
         aceptar: "D'acord",
-        usarGps: '📍 Fes servir la meva ubicació'
+        usarGps: '📍 Fes servir la meva ubicació',
+        abiertoCorto: 'Obert ara',
+        buscarMunicipio: '🔍 Cerca un municipi…'
       }
     },
     en: {
@@ -144,7 +148,9 @@
         dondeEstas: 'Where are you?',
         dondeEstasTexto: "We don't have your location. Choose your municipality to calculate distances:",
         aceptar: 'OK',
-        usarGps: '📍 Use my location'
+        usarGps: '📍 Use my location',
+        abiertoCorto: 'Open now',
+        buscarMunicipio: '🔍 Search a town…'
       }
     }
   };
@@ -201,6 +207,12 @@
     return usuario.esGPS ? T().miUbicacion : usuario.etiqueta;
   }
 
+  /* minúsculas y sin acentos, para comparar nombres de municipio */
+  function norm(s) {
+    s = (s || '').toLowerCase();
+    return s.normalize ? s.normalize('NFD').replace(/[̀-ͯ]/g, '') : s;
+  }
+
   /* Aplica el idioma a toda la interfaz: textos estáticos (data-i18n)
      y regeneración de los textos dinámicos ya pintados. */
   function aplicarIdioma(lang) {
@@ -212,6 +224,10 @@
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var clave = el.getAttribute('data-i18n');
       if (ui[clave]) el.innerHTML = ui[clave];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var clave = el.getAttribute('data-i18n-placeholder');
+      if (ui[clave]) el.setAttribute('placeholder', ui[clave]);
     });
     document.querySelectorAll('.lang-btn').forEach(function (b) {
       b.classList.toggle('activa', b.id === 'lang-' + idioma);
@@ -264,11 +280,11 @@
   }
 
   function poblarSelectores() {
-    [$('sel-municipio'), $('sel-municipio-filtro')].forEach(function (sel, idx) {
+    [$('sel-municipio'), $('sel-municipio-filtro'), $('lista-municipios')].forEach(function (sel, idx) {
       municipios.forEach(function (m) {
         var op = document.createElement('option');
         op.value = m.nombre;
-        op.textContent = m.nombre + (idx === 1 ? ' (' + m.n + ')' : '');
+        if (idx !== 2) op.textContent = m.nombre + (idx === 1 ? ' (' + m.n + ')' : '');
         sel.appendChild(op);
       });
     });
@@ -277,7 +293,9 @@
   /* ---------- mapa ---------- */
 
   function iniciarMapa() {
-    mapa = L.map('mapa', { zoomControl: true }).setView([41.6, 1.8], 8); // Cataluña
+    // Zoom abajo a la izquierda: arriba va la barra de filtros
+    mapa = L.map('mapa', { zoomControl: false }).setView([41.6, 1.8], 8); // Cataluña
+    L.control.zoom({ position: 'bottomleft' }).addTo(mapa);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -338,10 +356,41 @@
     });
   }
 
+  /* Filtro compartido entre mapa y lista (tipo + abierto ahora) */
+  function pasaFiltroMapa(r) {
+    if (filtro.tipo && r.tipo !== filtro.tipo) return false;
+    if (filtro.abierto && abiertoAhora(r) !== true) return false;
+    return true;
+  }
+
+  function aplicarFiltroMapa() {
+    if (!mapa) return;
+    refugios.forEach(function (r) {
+      var m = marcadoresPorId[r.id];
+      if (!m) return;
+      var debe = pasaFiltroMapa(r), esta = capaMarcadores.hasLayer(m);
+      if (debe && !esta) capaMarcadores.addLayer(m);
+      else if (!debe && esta) capaMarcadores.removeLayer(m);
+    });
+  }
+
+  /* Refleja el estado del filtro en los controles de mapa y lista */
+  function sincronizarFiltros() {
+    document.querySelectorAll('.chip[data-tipo]').forEach(function (c) {
+      c.classList.toggle('activa', c.getAttribute('data-tipo') === filtro.tipo);
+    });
+    $('chip-abierto').classList.toggle('activa', filtro.abierto);
+    $('chk-abierto').checked = filtro.abierto;
+    listaVisible = LOTE_LISTA;
+    pintarLista();
+    aplicarFiltroMapa();
+  }
+
   function irAlMasCercano() {
     if (!usuario) { abrirDialogoMunicipio(); return; }
     var mejor = null, mejorD = Infinity;
     refugios.forEach(function (r) {
+      if (!pasaFiltroMapa(r)) return; // respeta los filtros activos
       var d = haversineKm(usuario.lat, usuario.lon, r.lat, r.lon);
       if (d < mejorD) { mejorD = d; mejor = r; }
     });
@@ -528,20 +577,35 @@
       pintarLista();
     });
 
-    document.querySelectorAll('.chip').forEach(function (chip) {
+    document.querySelectorAll('.chip[data-tipo]').forEach(function (chip) {
       chip.addEventListener('click', function () {
-        document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('activa'); });
-        chip.classList.add('activa');
         filtro.tipo = chip.getAttribute('data-tipo');
-        listaVisible = LOTE_LISTA;
-        pintarLista();
+        sincronizarFiltros();
       });
     });
 
     $('chk-abierto').addEventListener('change', function (e) {
       filtro.abierto = e.target.checked;
-      listaVisible = LOTE_LISTA;
-      pintarLista();
+      sincronizarFiltros();
+    });
+
+    $('chip-abierto').addEventListener('click', function () {
+      filtro.abierto = !filtro.abierto;
+      sincronizarFiltros();
+    });
+
+    $('busca-municipio').addEventListener('change', function (e) {
+      var texto = norm(e.target.value);
+      if (!texto) return;
+      for (var i = 0; i < municipios.length; i++) {
+        if (norm(municipios[i].nombre) === texto ||
+            norm(municipios[i].nombre).indexOf(texto) === 0) {
+          mapa.setView([municipios[i].lat, municipios[i].lon], 14);
+          e.target.value = municipios[i].nombre;
+          e.target.blur();
+          return;
+        }
+      }
     });
 
     $('sel-municipio-filtro').addEventListener('change', function (e) {
