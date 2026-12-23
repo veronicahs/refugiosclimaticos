@@ -200,6 +200,12 @@ def build_barcelona():
     return out
 
 
+def texto_informado(value):
+    """Texto limpio; vacío si la fuente trae su marcador de campo sin rellenar."""
+    text = (value or "").strip()
+    return "" if norm(text) == "camp no informat" else text
+
+
 def build_catalunya():
     data = json.loads((RAW / "catalunya.json").read_text(encoding="utf-8"))
     out, bad_coord, bcn_dup = [], 0, 0
@@ -239,7 +245,7 @@ def build_catalunya():
             "tipo": tipo,
             "lat": lat,
             "lon": lon,
-            "horario": (rec.get("informacio_web") or "").strip()[:600],
+            "horario": texto_informado(rec.get("informacio_web"))[:600],
             "caracteristicas": caract,
             "fuente": "cataluña",
         })
@@ -286,6 +292,11 @@ def main():
         # Fecha real de los datos de Barcelona, que la app muestra aparte
         payload["actualizado_barcelona"] = previo.get(
             "actualizado_barcelona", previo["actualizado"])
+    elif "--download" not in sys.argv and "actualizado_barcelona" in previo:
+        # Se reprocesa el fichero local sin descargar: la fecha de Barcelona
+        # es la de ese fichero, no la de hoy.
+        payload["actualizado_barcelona"] = date.fromtimestamp(
+            (RAW / "barcelona.json").stat().st_mtime).isoformat()
     # Si el contenido no ha cambiado, conservar la fecha anterior para no
     # generar commits vacíos en la actualización automática semanal.
     if dict(payload, actualizado=None) == dict(previo, actualizado=None):
