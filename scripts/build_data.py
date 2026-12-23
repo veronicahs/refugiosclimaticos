@@ -22,6 +22,7 @@ Decisiones tomadas tras inspeccionar los ficheros reales (2026-07-02):
 import json
 import re
 import sys
+import time
 import unicodedata
 import urllib.request
 from collections import defaultdict
@@ -46,13 +47,72 @@ EXTERIOR_KW = ("parc", "jard", "piscin", "joc", "pati", "plac", "platja",
                "font", "riu", "llac", "passeig", "rambla", "horta")
 
 
+class DescargaFallida(Exception):
+    """Una fuente no ha devuelto datos utilizables tras varios intentos."""
+
+
+# Tamaños mínimos plausibles: por debajo, lo descargado no son los datos
+# (los portales a veces responden 200 con el cuerpo vacío o una página de error).
+MIN_BYTES = {"catalunya.json": 200 * 1024, "barcelona.json": 5 * 1024 * 1024}
+INTENTOS = 4
+ESPERA_BASE = 10  # segundos; se multiplica por el número de intento
+
+
+def descargar_una(url, name):
+    """Descarga validando el contenido; solo sustituye el fichero si es JSON válido."""
+    destino = RAW / name
+    ultimo_error = None
+    for intento in range(1, INTENTOS + 1):
+        try:
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "refugios-climaticos-build"})
+            with urllib.request.urlopen(req, timeout=300) as r:
+                datos = r.read()
+            if len(datos) < MIN_BYTES[name]:
+                raise ValueError("respuesta demasiado corta: {} bytes".format(len(datos)))
+            json.loads(datos.decode("utf-8"))  # valida antes de tocar el fichero bueno
+            tmp = destino.with_suffix(".tmp")
+            tmp.write_bytes(datos)
+            tmp.replace(destino)
+            print("  {} descargado ({:.1f} MB)".format(name, len(datos) / 1024.0 / 1024))
+            return
+        except Exception as e:  # red, HTTP, JSON inválido, truncado...
+            ultimo_error = e
+            print("  intento {}/{} fallido: {}: {}".format(
+                intento, INTENTOS, type(e).__name__, e))
+            if getattr(e, "code", None) in (401, 403, 404):
+                break  # rechazo explícito: insistir no sirve de nada
+            if intento < INTENTOS:
+                espera = ESPERA_BASE * intento
+                print("  reintentando en {} s...".format(espera))
+                time.sleep(espera)
+    raise DescargaFallida("{}: {}: {}".format(name, type(ultimo_error).__name__, ultimo_error))
+
+
 def download():
+    """Descarga las fuentes. Devuelve False si Barcelona no está disponible."""
     RAW.mkdir(exist_ok=True)
-    for url, name in ((URL_CATALUNYA, "catalunya.json"), (URL_BARCELONA, "barcelona.json")):
-        print("Descargando", name, "...")
-        req = urllib.request.Request(url, headers={"User-Agent": "refugios-climaticos-build"})
-        with urllib.request.urlopen(req, timeout=180) as r, open(RAW / name, "wb") as f:
-            f.write(r.read())
+    print("Descargando catalunya.json ...")
+    descargar_una(URL_CATALUNYA, "catalunya.json")
+    print("Descargando barcelona.json ...")
+    try:
+        descargar_una(URL_BARCELONA, "barcelona.json")
+    except DescargaFallida as e:
+        # Open Data BCN rechaza (403) las peticiones desde GitHub Actions.
+        # "::warning::" lo muestra como aviso en la página del workflow.
+        print("::warning::Barcelona no se ha actualizado ({}). Se conservan sus "
+              "refugios ya publicados.".format(e))
+        return False
+    return True
+
+
+def leer_publicado():
+    if not OUT.exists():
+        return {}
+    try:
+        return json.loads(OUT.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
 
 
 def norm(s):
@@ -140,6 +200,12 @@ def build_barcelona():
     return out
 
 
+def texto_informado(value):
+    """Texto limpio; vacío si la fuente trae su marcador de campo sin rellenar."""
+    text = (value or "").strip()
+    return "" if norm(text) == "camp no informat" else text
+
+
 def build_catalunya():
     data = json.loads((RAW / "catalunya.json").read_text(encoding="utf-8"))
     out, bad_coord, bcn_dup = [], 0, 0
@@ -179,7 +245,7 @@ def build_catalunya():
             "tipo": tipo,
             "lat": lat,
             "lon": lon,
-            "horario": (rec.get("informacio_web") or "").strip()[:600],
+            "horario": texto_informado(rec.get("informacio_web"))[:600],
             "caracteristicas": caract,
             "fuente": "cataluña",
         })
@@ -189,9 +255,16 @@ def build_catalunya():
 
 
 def main():
-    if "--download" in sys.argv:
-        download()
-    refugios = build_barcelona() + build_catalunya()
+    previo = leer_publicado()
+    bcn_disponible = download() if "--download" in sys.argv else True
+    if bcn_disponible:
+        barcelona = build_barcelona()
+    else:
+        barcelona = [r for r in previo.get("refugios", []) if r["fuente"] == "barcelona"]
+        if not barcelona:
+            raise SystemExit("Sin datos de Barcelona, ni nuevos ni publicados.")
+        print("Barcelona: {} refugios conservados".format(len(barcelona)))
+    refugios = barcelona + build_catalunya()
 
     # ids únicos
     seen = set()
@@ -213,18 +286,21 @@ def main():
         key=lambda x: norm(x["nombre"]))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"actualizado": date.today().isoformat(),
+               "refugios": refugios, "municipios": municipios}
+    if not bcn_disponible:
+        # Fecha real de los datos de Barcelona, que la app muestra aparte
+        payload["actualizado_barcelona"] = previo.get(
+            "actualizado_barcelona", previo["actualizado"])
+    elif "--download" not in sys.argv and "actualizado_barcelona" in previo:
+        # Se reprocesa el fichero local sin descargar: la fecha de Barcelona
+        # es la de ese fichero, no la de hoy.
+        payload["actualizado_barcelona"] = date.fromtimestamp(
+            (RAW / "barcelona.json").stat().st_mtime).isoformat()
     # Si el contenido no ha cambiado, conservar la fecha anterior para no
     # generar commits vacíos en la actualización automática semanal.
-    actualizado = date.today().isoformat()
-    if OUT.exists():
-        try:
-            previo = json.loads(OUT.read_text(encoding="utf-8"))
-            if previo.get("refugios") == refugios and previo.get("municipios") == municipios:
-                actualizado = previo.get("actualizado", actualizado)
-        except (ValueError, OSError):
-            pass
-    payload = {"actualizado": actualizado,
-               "refugios": refugios, "municipios": municipios}
+    if dict(payload, actualizado=None) == dict(previo, actualizado=None):
+        payload["actualizado"] = previo["actualizado"]
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
                    encoding="utf-8")
     print("Total: {} refugios en {} municipios -> {} ({:.0f} KB)".format(
