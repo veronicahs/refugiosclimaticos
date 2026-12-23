@@ -274,7 +274,8 @@
       .then(function (d) {
         refugios = d.refugios;
         municipios = d.municipios;
-        $('txt-actualizado').textContent = d.actualizado || '–';
+        $('txt-actualizado').textContent = (d.actualizado || '–') +
+          (d.actualizado_barcelona ? ' (Barcelona: ' + d.actualizado_barcelona + ')' : '');
         poblarSelectores();
       });
   }

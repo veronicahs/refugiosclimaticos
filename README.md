@@ -17,6 +17,13 @@ cada lunes a las 05:30 UTC, regenera los datos y hace push solo si hay
 cambios reales (lo que a su vez redespliega la web en Vercel/Netlify).
 También se puede lanzar a mano desde la pestaña **Actions** del repositorio.
 
+**Barcelona es un caso aparte:** Open Data BCN rechaza (403) las descargas
+desde los servidores de GitHub. Cuando pasa, el workflow actualiza el resto de
+Cataluña, conserva los refugios de Barcelona ya publicados, deja un aviso en la
+ejecución y la app muestra la fecha de Barcelona aparte. Para refrescar
+Barcelona hay que ejecutar el script en local (desde ahí sí responde) y hacer
+commit y push de `public/data/refugios.json`.
+
 Para actualizarlos manualmente en local:
 
 ```
